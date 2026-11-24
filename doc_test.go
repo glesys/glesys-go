@@ -902,6 +902,14 @@ func ExampleDatabaseService_ListPlans() {
 	fmt.Printf("%#v\n", plans)
 }
 
+func ExampleDatabaseService_ListEngines() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	engines, _ := client.Databases.ListEngines(context.Background())
+
+	fmt.Printf("%#v\n", engines)
+}
+
 func ExampleDatabaseService_EstimatedCost() {
 	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
 
