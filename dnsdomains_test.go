@@ -313,3 +313,72 @@ func TestDnsDomainsExport(t *testing.T) {
 	assert.Equal(t, "POST", c.lastMethod, "method is used correct")
 	assert.Equal(t, "domain/export", c.lastPath, "path used is correct")
 }
+
+func TestDnsDomainsEnableDNSSEC(t *testing.T) {
+	c := &mockClient{}
+	d := DNSDomainService{client: c}
+
+	d.EnableDNSSEC(context.Background(), "example.com")
+
+	assert.Equal(t, "POST", c.lastMethod, "method is used correct")
+	assert.Equal(t, "domain/enablednssec", c.lastPath, "path used is correct")
+}
+
+func TestDnsDomainsDisableDNSSEC(t *testing.T) {
+	c := &mockClient{}
+	d := DNSDomainService{client: c}
+
+	d.DisableDNSSEC(context.Background(), "example.com")
+
+	assert.Equal(t, "POST", c.lastMethod, "method is used correct")
+	assert.Equal(t, "domain/disablednssec", c.lastPath, "path used is correct")
+}
+
+func TestDnsDomainsAddDNSSECRecord(t *testing.T) {
+	c := &mockClient{body: `{"response": { "record": {
+   "id": "cd1c328d-ba5e-440c-9fd6-ad0627a11f6e",
+   "keytag": 41967,
+   "algorithm": 13,
+   "algorithmname": "ECDSA/SHA-256",
+   "digesttype": 2,
+   "digesttypename": "SHA-256",
+   "digest": "abcdeabcd123123123",
+   "flags": 257,
+   "dnskey": "R2xlc3VzIQ==",
+   "status": "pending",
+   "origin": "user",
+   "createdat": "2026-11-27T11:59:27+01:00"}
+  }}`}
+	d := DNSDomainService{client: c}
+
+	params := AddDNSSECRecordParams{
+		DomainName: "example.com",
+		DNSKey:     "R2xlc3VzIQ==",
+		Flags:      257,
+		Algorithm:  13,
+	}
+
+	record, err := d.AddDNSSECRecord(context.Background(), params)
+
+	assert.NoError(t, err)
+	assert.NotNil(t, record)
+	assert.Equal(t, "POST", c.lastMethod, "method is used correct")
+	assert.Equal(t, "domain/adddnssecrecord", c.lastPath, "path used is correct")
+	assert.Equal(t, "cd1c328d-ba5e-440c-9fd6-ad0627a11f6e", record.RecordID, "Attribute is correct")
+	assert.Equal(t, 13, record.Algorithm, "Attribute is correct")
+	assert.Equal(t, "ECDSA/SHA-256", record.AlgorithmName, "Attribute is correct")
+	assert.Equal(t, 257, record.Flags, "Attribute is correct")
+	assert.Equal(t, "R2xlc3VzIQ==", record.DNSKey, "Attribute is correct")
+	assert.Equal(t, "pending", record.Status, "Attribute is correct")
+}
+
+func TestDnsDomainsDeleteDNSSECRecord(t *testing.T) {
+	c := &mockClient{}
+	d := DNSDomainService{client: c}
+
+	recordid := "ca4beee6-80cc-4e9c-b254-3ab9c71b3a3a"
+	d.DeleteDNSSECRecord(context.Background(), recordid)
+
+	assert.Equal(t, "POST", c.lastMethod, "method is used correct")
+	assert.Equal(t, "domain/deletednssecrecord", c.lastPath, "path used is correct")
+}

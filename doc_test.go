@@ -998,3 +998,53 @@ func ExampleBlockStorageService_EstimatedCost() {
 
 	fmt.Printf("%#v\n", billing)
 }
+
+// DNSDomains - DNSSEC
+func ExampleDNSDomainService_EnableDNSSEC() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	records, err := client.DNSDomains.EnableDNSSEC(context.Background(), "example.com")
+	if err != nil {
+		fmt.Printf("Error enabling DNSSEC: %s\n", err)
+		return
+	}
+
+	for _, record := range *records {
+		fmt.Printf("KeyTag: %d, Algorithm: %s, Digest: %s\n", record.KeyTag, record.AlgorithmName, record.Digest)
+	}
+}
+
+func ExampleDNSDomainService_DisableDNSSEC() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	err := client.DNSDomains.DisableDNSSEC(context.Background(), "example.com")
+	if err != nil {
+		fmt.Printf("Error disabling DNSSEC: %s\n", err)
+	}
+}
+
+func ExampleDNSDomainService_AddDNSSECRecord() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	record, err := client.DNSDomains.AddDNSSECRecord(context.Background(), glesys.AddDNSSECRecordParams{
+		DomainName: "example.com",
+		DNSKey:     "R2xlc3VzIQ==",
+		Flags:      257, // KSK
+		Algorithm:  13,  // ECDSA/SHA-256
+	})
+	if err != nil {
+		fmt.Printf("Error adding DNSSEC record: %s\n", err)
+		return
+	}
+
+	fmt.Printf("%#v\n", record)
+}
+
+func ExampleDNSDomainService_DeleteDNSSECRecord() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	err := client.DNSDomains.DeleteDNSSECRecord(context.Background(), "ca4beee6-80cc-4e9c-b254-3ab9c71b3a3a")
+	if err != nil {
+		fmt.Printf("Error removing DNSSEC record: %s\n", err)
+	}
+}
