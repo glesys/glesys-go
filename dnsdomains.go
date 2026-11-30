@@ -15,6 +15,7 @@ type DNSDomain struct {
 	Available             bool             `json:"available,omitempty"`
 	CreateTime            string           `json:"createtime,omitempty"`
 	DisplayName           string           `json:"displayname,omitempty"`
+	DNSSEC                DNSDomainDNSSEC  `json:"dnssec,omitempty"`
 	Expire                int              `json:"expire,omitempty"`
 	Minimum               int              `json:"minimum,omitempty"`
 	Prices                []DNSDomainPrice `json:"prices,omitempty"`
@@ -117,6 +118,36 @@ type DNSDomainRecord struct {
 	TTL        int    `json:"ttl"`
 	Type       string `json:"type"`
 }
+
+type (
+	DNSDomainDNSSEC struct {
+		Enabled    string              `json:"enabled"`
+		TLDSupport string              `json:"tldsupport"`
+		Records    []DNSDomainDSRecord `json:"records,omitempty"`
+	}
+
+	DNSDomainDSRecord struct {
+		RecordID       string `json:"id"`
+		CreateTime     string `json:"createdat"`
+		KeyTag         int    `json:"keytag"`
+		Algorithm      int    `json:"algorithm"`
+		AlgorithmName  string `json:"algorithmname"`
+		Digest         string `json:"digest"`
+		DigestType     int    `json:"digesttype"`
+		DigestTypeName string `json:"digesttypename"`
+		DNSKey         string `json:"dnskey"`
+		Flags          int    `json:"flags"`
+		Origin         string `json:"origin"`
+		Status         string `json:"status"`
+	}
+
+	AddDNSSECRecordParams struct {
+		DomainName string `json:"domainname"`
+		DNSKey     string `json:"dnskey"`
+		Flags      int    `json:"flags"`
+		Algorithm  int    `json:"algorithm"`
+	}
+)
 
 // AddRecordParams - parameters for updating domain records
 type AddRecordParams struct {
@@ -322,4 +353,42 @@ func (s *DNSDomainService) DeleteRecord(context context.Context, recordID int) e
 // ChangeNameservers - change the nameservers for domain
 func (s *DNSDomainService) ChangeNameservers(context context.Context, params ChangeNameserverParams) error {
 	return s.client.post(context, "domain/changenameservers", nil, params)
+}
+
+// EnableDNSSEC - enable DNSSEC on domain.
+func (s *DNSDomainService) EnableDNSSEC(context context.Context, domainname string) (*[]DNSDomainDSRecord, error) {
+	data := struct {
+		Response struct {
+			Records []DNSDomainDSRecord
+		}
+	}{}
+	err := s.client.post(context, "domain/enablednssec", &data, struct {
+		DomainName string `json:"domainname"`
+	}{domainname})
+	return &data.Response.Records, err
+}
+
+// DisableDNSSEC - disable DNSSEC on domain.
+func (s *DNSDomainService) DisableDNSSEC(context context.Context, domainname string) error {
+	return s.client.post(context, "domain/disablednssec", nil, struct {
+		DomainName string `json:"domainname"`
+	}{domainname})
+}
+
+// AddDNSSECRecord - add custom DNSSEC Record
+func (s *DNSDomainService) AddDNSSECRecord(context context.Context, params AddDNSSECRecordParams) (*DNSDomainDSRecord, error) {
+	data := struct {
+		Response struct {
+			Record DNSDomainDSRecord
+		}
+	}{}
+	err := s.client.post(context, "domain/adddnssecrecord", &data, params)
+	return &data.Response.Record, err
+}
+
+// DeleteDNSSECRecord - deletes a custom DNSSEC Record
+func (s *DNSDomainService) DeleteDNSSECRecord(context context.Context, recordid string) error {
+	return s.client.post(context, "domain/deletednssecrecord", nil, struct {
+		RecordID string `json:"recordid"`
+	}{recordid})
 }
