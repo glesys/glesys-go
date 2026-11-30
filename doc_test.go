@@ -839,7 +839,7 @@ func ExampleDatabaseService_Create() {
 	details, _ := client.Databases.Create(context.Background(), glesys.CreateDatabaseParams{
 		PlanKey:       "plan-1core-4gib-25gib",
 		Engine:        "mysql",
-		EngineVersion: "8.0",
+		EngineVersion: "8.4",
 		DataCenterKey: "",
 		Name:          "My Database",
 	})
