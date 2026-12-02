@@ -878,12 +878,9 @@ func ExampleDatabaseService_List() {
 func ExampleDatabaseService_Details() {
 	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
 
-	plans, _ := client.Databases.UpdateAllowlist(context.Background(), glesys.UpdateAllowlistParams{
-		ID:        "db-12345",
-		AllowList: []string{"127.0.0.1", "127.0.0.2"},
-	})
+	details, _ := client.Databases.Details(context.Background(), "db-12345")
 
-	fmt.Printf("%#v\n", plans)
+	fmt.Printf("%#v\n", details)
 }
 
 func ExampleDatabaseService_ConnectionString() {
