@@ -921,6 +921,69 @@ func ExampleDatabaseService_EstimatedCost() {
 	fmt.Printf("%#v\n", billing)
 }
 
+func ExampleDatabaseService_CreateDatabase() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	details, _ := client.Databases.CreateDatabase(context.Background(), glesys.CreateInstanceDatabaseParams{
+		InstanceID: "db-12345",
+		Name:       "appdb",
+	})
+
+	fmt.Printf("%#v\n", details.Databases)
+}
+
+func ExampleDatabaseService_DeleteDatabase() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	err := client.Databases.DeleteDatabase(context.Background(), "01a11fc5-6fbe-8888-9901-d4481d463827")
+
+	if err != nil {
+		fmt.Printf("Error removing database: %s", err)
+	}
+}
+
+func ExampleDatabaseService_CreateUser() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	user, _, _ := client.Databases.CreateUser(context.Background(), glesys.CreateDatabaseUserParams{
+		InstanceID: "db-12345",
+		Name:       "appuser",
+	})
+
+	fmt.Printf("User: %s, Password: %s\n", user.Name, user.Password)
+}
+
+func ExampleDatabaseService_DeleteUser() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	err := client.Databases.DeleteUser(context.Background(), "01a11fc5-6fc2-71ce-95b5-62bd3375b936")
+
+	if err != nil {
+		fmt.Printf("Error removing database user: %s", err)
+	}
+}
+
+func ExampleDatabaseService_ResetUserPassword() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	user, _ := client.Databases.ResetUserPassword(context.Background(), "01a11fc5-6fc2-71ce-95b5-62bd3375b936")
+
+	fmt.Printf("New password: %s\n", user.Password)
+}
+
+func ExampleDatabaseService_SetUserPermissions() {
+	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
+
+	details, _ := client.Databases.SetUserPermissions(context.Background(), glesys.UpdateDatabaseUserPermissionParams{
+		UserID: "01a11fc5-6fc2-71ce-95b5-62bd3375b936",
+		Permissions: []glesys.DatabaseUserPermission{
+			{DatabaseID: "01a11fc5-6fbe-7399-9901-d4481d463827", Permission: "READ"},
+		},
+	})
+
+	fmt.Printf("%#v\n", details.Users)
+}
+
 // BlockStorageVolumes
 func ExampleBlockStorageService_Create() {
 	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
