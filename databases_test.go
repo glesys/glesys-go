@@ -227,9 +227,9 @@ func TestDatabaseDeleteDatabase(t *testing.T) {
 	c := &mockClient{}
 	d := DatabaseService{client: c}
 
-	dbId := "a11fc5-6fbe-8888-9901-d4481d463827"
+	dbID := "a11fc5-6fbe-8888-9901-d4481d463827"
 
-	d.DeleteDatabase(context.Background(), dbId)
+	d.DeleteDatabase(context.Background(), dbID)
 
 	assert.Equal(t, "POST", c.lastMethod, "method is used correct")
 	assert.Equal(t, "database/deletedatabase", c.lastPath, "path used is correct")
@@ -282,9 +282,9 @@ func TestDatabaseDeleteUser(t *testing.T) {
 	c := &mockClient{}
 	d := DatabaseService{client: c}
 
-	userId := "a11fc5-8675-3090-d4481d463827"
+	userID := "a11fc5-8675-3090-d4481d463827"
 
-	d.DeleteUser(context.Background(), userId)
+	d.DeleteUser(context.Background(), userID)
 
 	assert.Equal(t, "POST", c.lastMethod, "method is used correct")
 	assert.Equal(t, "database/deleteuser", c.lastPath, "path used is correct")
@@ -318,7 +318,7 @@ func TestDatabaseSetUserPermissions(t *testing.T) {
 	}}}`}
 	d := DatabaseService{client: c}
 
-	params := updateDatabaseUserPermissionParams{
+	params := UpdateDatabaseUserPermissionParams{
 		UserID: "01a11fc5-6fc2-9999-95b5-62bd3375b936",
 	}
 
@@ -341,9 +341,9 @@ func TestDatabaseResetUserPassword(t *testing.T) {
 	c := &mockClient{body: `{"response": {"user":{"username":"alice","password":"SuperSecretnewRandomPassword"}}}`}
 	d := DatabaseService{client: c}
 
-	userId := "a11fc5-8675-3090-d4481d463827"
+	userID := "a11fc5-8675-3090-d4481d463827"
 
-	dbUser, err := d.ResetUserPassword(context.Background(), userId)
+	dbUser, err := d.ResetUserPassword(context.Background(), userID)
 
 	assert.NoError(t, err)
 	assert.Equal(t, "POST", c.lastMethod, "method is used correct")

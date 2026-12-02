@@ -124,7 +124,8 @@ type DatabaseUserPermission struct {
 	Permission string `json:"permission"`
 }
 
-type updateDatabaseUserPermissionParams struct {
+// UpdateDatabaseUserPermissionParams is used when setting permissions for a database user
+type UpdateDatabaseUserPermissionParams struct {
 	UserID      string                   `json:"userid"`
 	Permissions []DatabaseUserPermission `json:"permissions"`
 }
@@ -243,7 +244,7 @@ func (db *DatabaseService) DeleteDatabase(context context.Context, databaseID st
 }
 
 // SetUserPermissions Update the DBaaS user permission set
-func (db *DatabaseService) SetUserPermissions(context context.Context, params updateDatabaseUserPermissionParams) (*DatabaseDetails, error) {
+func (db *DatabaseService) SetUserPermissions(context context.Context, params UpdateDatabaseUserPermissionParams) (*DatabaseDetails, error) {
 	data := struct {
 		Response struct {
 			Database DatabaseDetails
