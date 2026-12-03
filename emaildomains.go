@@ -101,7 +101,6 @@ type EditAccountParams struct {
 // CreateAccountParams is used for creating new email accounts.
 type CreateAccountParams struct {
 	EmailAccount       string `json:"emailaccount"`
-	Password           string `json:"password"`
 	AntiSpamLevel      int    `json:"antispamlevel,omitempty"`
 	AntiVirus          string `json:"antivirus,omitempty"`
 	AutoRespond        string `json:"autorespond,omitempty"`
@@ -164,7 +163,6 @@ type EmailCosts struct {
 
 // Overview fetches a summary of the email accounts and domains on the account.
 func (em *EmailDomainService) Overview(context context.Context, params OverviewParams) (*EmailOverview, error) {
-
 	// String builder for creating the suffix based on the page and/or filter.
 	var suffixbuilder strings.Builder
 

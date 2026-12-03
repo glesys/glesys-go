@@ -166,7 +166,7 @@ func TestCreateAccount(t *testing.T) {
 
 	s := EmailDomainService{client: c}
 
-	createaccount, _ := s.CreateAccount(context.Background(), CreateAccountParams{EmailAccount: "new_user@example.com", Password: "SuperSecretPassword"})
+	createaccount, _ := s.CreateAccount(context.Background(), CreateAccountParams{EmailAccount: "new_user@example.com"})
 
 	assert.Equal(t, "POST", c.lastMethod, "method used is correct")
 	assert.Equal(t, "email/createaccount", c.lastPath, "path used is correct")

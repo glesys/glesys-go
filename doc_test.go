@@ -85,10 +85,9 @@ func ExampleEmailDomainService_Delete() {
 func ExampleEmailDomainService_CreateAccount() {
 	client := glesys.NewClient("CL12345", "your-api-key", "my-application/0.0.1")
 
-	// NOTE: All parameters except for EmailAccount and Password are optional and can be omitted.
+	// NOTE: All parameters except for EmailAccount are optional and can be omitted.
 	createaccount, _ := client.EmailDomains.CreateAccount(context.Background(), glesys.CreateAccountParams{
 		EmailAccount:       "new_user@example.com",
-		Password:           "SuperSecretPassword",
 		AntiSpamLevel:      3,
 		AntiVirus:          "yes",
 		AutoRespond:        "yes",
