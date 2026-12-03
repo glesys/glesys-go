@@ -5,7 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
 ### Added
+- `Client.SetHTTPClient` and `Login.SetHTTPClient` to supply a custom `*http.Client`; `nil` restores the default.
 ### Changed
+- The default HTTP client of `Client` and `Login` no longer follows redirects, to avoid forwarding credentials.
 
 ## [8.7.0] - 2026-12-03
 ### Added
