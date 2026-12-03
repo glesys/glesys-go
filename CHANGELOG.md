@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - DNSDomains - Implement DNSSEC related endpoints.
 ### Changed
 - Servers `WithDefaults()` now uses the `debian-stable` template tag instead of the obsolete `Debian 11 (Bullseye)`.
+- Email - `CreateAccountParams` no longer accept `Password`.
 ### Fixed
 - `EmailQuotaPricelist.Amount` is now `float64`, like the other cost amounts. The API returns a JSON number, which made `EmailDomains.Costs()` fail to decode.
 
