@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-const version = "8.6.0"
+const version = "8.7.0"
 
 type httpClientInterface interface {
 	Do(*http.Request) (*http.Response, error)
