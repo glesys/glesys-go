@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
 ### Added
+### Changed
+
+## [8.7.0] - 2026-12-03
+### Added
 - Implemented `database/listengines` endpoint.
 - DNSDomains - Implement DNSSEC related endpoints.
 - Databases - Add support for additional Users and InstanceDatabases.
