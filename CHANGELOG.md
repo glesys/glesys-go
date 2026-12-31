@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
 ### Added
 ### Changed
+### Fixed
+- Reject empty or malformed JSON responses.
+- Always close response bodies and limit response size to 16 MiB.
 
 ## [8.7.0] - 2026-12-03
 ### Added
