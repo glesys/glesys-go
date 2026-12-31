@@ -1,7 +1,7 @@
 module github.com/glesys/glesys-go/v8
 
 require (
-	dario.cat/mergo v1.0.2
+	dario.cat/mergo v1.1.0
 	github.com/stretchr/testify v1.12.1
 )
 
